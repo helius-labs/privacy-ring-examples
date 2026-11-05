@@ -270,7 +270,7 @@ mod pagination_tests {
             .is_empty());
         assert!(indexer.0.lock().unwrap().is_empty());
         let error = spent_nullifiers(&pages(true), &[[1; 32]]).expect_err("invalid page");
-        assert!(error.to_string().contains("invalid pagination response"));
+        assert_eq!(error.to_string(), "InvalidPage");
     }
 
     #[test]
@@ -283,6 +283,6 @@ mod pagination_tests {
     #[test]
     fn rejects_non_advancing_tokens() {
         let error = collect(&pages(true)).expect_err("invalid page");
-        assert!(error.to_string().contains("invalid pagination response"));
+        assert_eq!(error.to_string(), "InvalidPage");
     }
 }
