@@ -6561,8 +6561,8 @@ dependencies = [
 
 [[package]]
 name = "spr-account-checks"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "solana-account-view 2.0.0",
  "solana-address 2.6.1",
@@ -6572,8 +6572,8 @@ dependencies = [
 
 [[package]]
 name = "spr-api"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "http",
  "reqwest",
@@ -6587,8 +6587,8 @@ dependencies = [
 
 [[package]]
 name = "spr-client"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -6604,6 +6604,7 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "solana-account 4.3.2",
  "solana-address 2.6.1",
  "solana-bn254",
@@ -6639,8 +6640,8 @@ dependencies = [
 
 [[package]]
 name = "spr-event"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "borsh",
  "wincode",
@@ -6648,8 +6649,8 @@ dependencies = [
 
 [[package]]
 name = "spr-event-parser"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "borsh",
  "solana-pubkey 4.2.1",
@@ -6659,7 +6660,7 @@ dependencies = [
 
 [[package]]
 name = "spr-hasher"
-version = "0.1.1"
+version = "0.8.0"
 dependencies = [
  "ark-bn254 0.6.0",
  "ark-ff 0.6.0",
@@ -6673,8 +6674,8 @@ dependencies = [
 
 [[package]]
 name = "spr-indexer-api"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "base64 0.22.1",
  "bs58",
@@ -6686,8 +6687,8 @@ dependencies = [
 
 [[package]]
 name = "spr-instruction"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "pinocchio 0.11.2",
  "solana-address 2.6.1",
@@ -6701,8 +6702,8 @@ dependencies = [
 
 [[package]]
 name = "spr-interface"
-version = "0.1.1"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "arrayvec",
  "borsh",
@@ -6720,8 +6721,8 @@ dependencies = [
 
 [[package]]
 name = "spr-keypair"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "aes",
  "ark-bn254 0.6.0",
@@ -6751,8 +6752,8 @@ dependencies = [
 
 [[package]]
 name = "spr-macros"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6763,8 +6764,8 @@ dependencies = [
 
 [[package]]
 name = "spr-merkle-tree"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "num-bigint 0.4.8",
  "num-traits",
@@ -6774,8 +6775,8 @@ dependencies = [
 
 [[package]]
 name = "spr-program"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "ark-bn254 0.6.0",
  "ark-ff 0.6.0",
@@ -6802,12 +6803,13 @@ dependencies = [
  "tsify",
  "wasm-bindgen",
  "wincode",
+ "zeroize",
 ]
 
 [[package]]
 name = "spr-program-test"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "base64 0.22.1",
  "litesvm",
@@ -6841,8 +6843,8 @@ dependencies = [
 
 [[package]]
 name = "spr-protocol-instructions"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "solana-address 2.6.1",
  "solana-instruction",
@@ -6853,8 +6855,8 @@ dependencies = [
 
 [[package]]
 name = "spr-prover-tee"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "aes-gcm",
  "ciborium",
@@ -6877,8 +6879,8 @@ dependencies = [
 
 [[package]]
 name = "spr-smart-account-client"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "borsh",
  "solana-instruction",
@@ -6888,7 +6890,7 @@ dependencies = [
 [[package]]
 name = "spr-test-utils"
 version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6931,8 +6933,8 @@ dependencies = [
 
 [[package]]
 name = "spr-transaction"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "ark-bn254 0.6.0",
  "borsh",
@@ -6955,8 +6957,8 @@ dependencies = [
 
 [[package]]
 name = "spr-tree"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "borsh",
  "bytemuck",
@@ -6970,8 +6972,8 @@ dependencies = [
 
 [[package]]
 name = "spr-user-registry-interface"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zolana?rev=4138fe7cf46f34d29ac740c7be7891174e639fee#4138fe7cf46f34d29ac740c7be7891174e639fee"
+version = "0.8.0"
+source = "git+https://github.com/helius-labs/zolana?rev=abed9d6350f4524ad7486e94427a3025878b0633#abed9d6350f4524ad7486e94427a3025878b0633"
 dependencies = [
  "borsh",
  "solana-instruction",
@@ -6980,8 +6982,9 @@ dependencies = [
 
 [[package]]
 name = "spr-zk-dsl"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zk-tools?rev=a4ebd1699ffa04545e3739f16a51e764992d07d6#a4ebd1699ffa04545e3739f16a51e764992d07d6"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c2b7827bc52b59c75dffdbe689b67821dac31817128017858d9e3f816167599"
 dependencies = [
  "ark-bn254 0.6.0",
  "ark-ec 0.6.0",
@@ -7016,8 +7019,9 @@ dependencies = [
 
 [[package]]
 name = "spr-zk-gadgets"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zk-tools?rev=a4ebd1699ffa04545e3739f16a51e764992d07d6#a4ebd1699ffa04545e3739f16a51e764992d07d6"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "624cbb21f11de38015dd8e7007bbc0106eb60b47155d3a11963a187946c29645"
 dependencies = [
  "ark-bn254 0.6.0",
  "ark-ff 0.6.0",
@@ -7028,8 +7032,9 @@ dependencies = [
 
 [[package]]
 name = "spr-zk-macros"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zk-tools?rev=a4ebd1699ffa04545e3739f16a51e764992d07d6#a4ebd1699ffa04545e3739f16a51e764992d07d6"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ba52803e143aea4efb40c0e15f122680e30290bd5fb84ab7d9fc5b9d7a6f74f"
 dependencies = [
  "proc-macro2",
  "spr-zk-macros-core",
@@ -7038,8 +7043,9 @@ dependencies = [
 
 [[package]]
 name = "spr-zk-macros-core"
-version = "0.1.0"
-source = "git+https://github.com/helius-labs/zk-tools?rev=a4ebd1699ffa04545e3739f16a51e764992d07d6#a4ebd1699ffa04545e3739f16a51e764992d07d6"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8e67a8c45dcf3597a45768ef01f0d3bfa6ef48e6ce66a5431b7c7a9fea6f5bf"
 dependencies = [
  "proc-macro2",
  "quote",

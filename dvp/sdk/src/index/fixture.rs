@@ -3,7 +3,8 @@ use solana_keypair::Keypair;
 use solana_signature::Signature;
 use zolana_client::{
     rpc::GetShieldedTransactionsByNullifiersResponse, ClientError, Context,
-    GetShieldedTransactionsByTagsResponse, IndexerRpcConfig, MerkleContext, NonInclusionProof, Rpc,
+    GetShieldedTransactionsByTagsResponse, HistoryFilters, IndexerRpcConfig, MerkleContext,
+    NonInclusionProof, PaginationToken, Rpc, TransactionEvents,
 };
 use zolana_keypair::{ShieldedKeypair, X25519Pubkey};
 use zolana_transaction::{
@@ -288,6 +289,7 @@ pub(crate) fn deposit_fixture() -> DepositFixture {
         .build(funder)
         .expect("funding transaction");
         let tx = ShieldedTransaction {
+            slot: first_leaf,
             tx_signature: Signature::from([u8::try_from(first_leaf).expect("small leaf"); 64]),
             ..shielded_transaction(&proof_inputs, first_leaf)
         };
@@ -321,8 +323,8 @@ pub(crate) fn deposit_fixture() -> DepositFixture {
 }
 
 /// An in-memory indexer over `txs`. A tag query serves the transactions
-/// with an output or a message so tagged, one per page, so callers follow
-/// the cursor; every page also repeats the previous page's transaction, the
+/// with an output or a message so tagged, one transaction per page, so callers follow
+/// the token; every page also repeats the previous page's transaction, the
 /// way overlapping pages do. A nullifier query serves the transactions that
 /// spent any of the nullifiers, in one page.
 pub(crate) struct FixtureIndexer {
@@ -333,8 +335,9 @@ impl Rpc for FixtureIndexer {
     fn get_shielded_transactions_by_tags(
         &self,
         tags: Vec<[u8; 32]>,
-        cursor: Option<Vec<u8>>,
+        token: Option<PaginationToken>,
         _limit: Option<u32>,
+        _filters: HistoryFilters,
         _config: Option<IndexerRpcConfig>,
     ) -> Result<GetShieldedTransactionsByTagsResponse, ClientError> {
         let matching: Vec<&ShieldedTransaction> = self
@@ -350,53 +353,55 @@ impl Rpc for FixtureIndexer {
                         .any(|message| tags.contains(&message.view_tag))
             })
             .collect();
-        let page = cursor
-            .as_deref()
-            .and_then(<[u8]>::first)
-            .map_or(0, |&page| usize::from(page));
-        let transactions = matching
-            .get(page.saturating_sub(1)..=page)
+        let groups = TransactionEvents::group(matching.into_iter().cloned().collect(), |tx| {
+            (tx.slot, tx.tx_signature)
+        });
+        let start = token.map_or(0, |token| {
+            groups
+                .partition_point(|group| PaginationToken::new(group.slot, group.signature) <= token)
+        });
+        let data = groups
+            .get(start.saturating_sub(1)..=start)
             .unwrap_or_default()
-            .iter()
-            .map(|tx| (*tx).clone())
-            .collect();
-        let next_cursor = u8::try_from(page + 1)
-            .ok()
-            .filter(|&next| usize::from(next) < matching.len())
-            .map(|next| vec![next]);
+            .to_vec();
+        let pagination_token = groups
+            .get(start)
+            .filter(|_| start + 1 < groups.len())
+            .map(|group| PaginationToken::new(group.slot, group.signature));
         Ok(GetShieldedTransactionsByTagsResponse {
             context: Context {
                 block_time: 0,
-                slot: 0,
+                slot: 100,
             },
             output_tree_id: Some(FIXTURE_TREE_ID),
-            transactions,
-            next_cursor,
-            scanned_through: None,
+            data,
+            pagination_token,
         })
     }
 
     fn get_shielded_transactions_by_nullifiers(
         &self,
         nullifiers: Vec<[u8; 32]>,
-        _cursor: Option<Vec<u8>>,
+        _token: Option<PaginationToken>,
         _limit: Option<u32>,
+        _filters: HistoryFilters,
         _config: Option<IndexerRpcConfig>,
     ) -> Result<GetShieldedTransactionsByNullifiersResponse, ClientError> {
         Ok(GetShieldedTransactionsByNullifiersResponse {
             context: Context {
                 block_time: 0,
-                slot: 0,
+                slot: 100,
             },
             output_tree_id: Some(FIXTURE_TREE_ID),
-            transactions: self
-                .txs
-                .iter()
-                .filter(|tx| tx.nullifiers.iter().any(|n| nullifiers.contains(n)))
-                .cloned()
-                .collect(),
-            next_cursor: None,
-            scanned_through: None,
+            data: TransactionEvents::group(
+                self.txs
+                    .iter()
+                    .filter(|tx| tx.nullifiers.iter().any(|n| nullifiers.contains(n)))
+                    .cloned()
+                    .collect(),
+                |tx| (tx.slot, tx.tx_signature),
+            ),
+            pagination_token: None,
         })
     }
 }

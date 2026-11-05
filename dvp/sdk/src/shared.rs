@@ -1,6 +1,6 @@
 use anyhow::{ensure, Result};
 use spr_program::ProgramOwner;
-use zolana_client::{BlockingIndexer, BlockingRpc, ZolanaClient};
+use zolana_client::{BlockingIndexer, BlockingRpc, SprClient};
 use zolana_interface::instruction::instruction_data::transact::TransactIxData;
 use zolana_transaction::instructions::transact::SppProofInputs;
 
@@ -11,7 +11,7 @@ use crate::err;
 /// the client's configured prover, and checks that the SPP
 /// proof covers `private_tx_hash`, the transaction the DvP proof covers.
 pub(crate) fn prove_pda_transact<R: BlockingRpc, I: BlockingIndexer>(
-    client: &ZolanaClient<R, I>,
+    client: &SprClient<R, I>,
     spp_proof_inputs: SppProofInputs,
     private_tx_hash: &[u8; 32],
 ) -> Result<TransactIxData> {
@@ -46,7 +46,7 @@ mod tests {
 
     use zolana_client::{
         prover::tee::{PolicySigners, SignedTeePolicy},
-        ProverClient, ZolanaIndexer,
+        ProverClient, SprIndexer,
     };
 
     use super::*;
@@ -82,8 +82,8 @@ mod tests {
         });
         let signers = PolicySigners::new("devnet", vec![[1; 32]], 1).unwrap();
         let policy = SignedTeePolicy::new(format!("{endpoint}/policy.json"), signers).unwrap();
-        let indexer = ZolanaIndexer::new(&endpoint);
-        let client = ZolanaClient::new(
+        let indexer = SprIndexer::new(&endpoint);
+        let client = SprClient::new(
             indexer.clone(),
             indexer,
             ProverClient::new(endpoint).with_signed_tee(policy),

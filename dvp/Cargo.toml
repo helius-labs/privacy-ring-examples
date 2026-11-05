@@ -7,17 +7,17 @@ edition = "2021"
 
 # Zolana crates use one pinned revision; Solana dependencies match its SDK.
 [workspace.dependencies]
-zolana-account-checks = { package = "spr-account-checks", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee", default-features = false }
-zolana-client = { package = "spr-client", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-hasher = { package = "spr-hasher", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee", default-features = false }
-zolana-interface = { package = "spr-interface", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-keypair = { package = "spr-keypair", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-merkle-tree = { package = "spr-merkle-tree", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-spr-program = { git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-spr-program-test = { package = "spr-program-test", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-test-utils = { package = "spr-test-utils", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-transaction = { package = "spr-transaction", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
-zolana-tree = { package = "spr-tree", git = "https://github.com/helius-labs/zolana", rev = "4138fe7cf46f34d29ac740c7be7891174e639fee" }
+zolana-account-checks = { package = "spr-account-checks", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633", default-features = false }
+zolana-client = { package = "spr-client", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-hasher = { package = "spr-hasher", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633", default-features = false }
+zolana-interface = { package = "spr-interface", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-keypair = { package = "spr-keypair", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-merkle-tree = { package = "spr-merkle-tree", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+spr-program = { git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+spr-program-test = { package = "spr-program-test", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-test-utils = { package = "spr-test-utils", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-transaction = { package = "spr-transaction", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
+zolana-tree = { package = "spr-tree", git = "https://github.com/helius-labs/zolana", rev = "abed9d6350f4524ad7486e94427a3025878b0633" }
 
 groth16-solana = { version = "0.3.1", features = ["bsb22"] }
 light-program-profiler = { git = "https://github.com/Lightprotocol/light-program-profiler", rev = "db49f3c801996a80e1cb7e4e92b13a694e962b65" }
@@ -42,4 +42,7 @@ overflow-checks = true
 
 # Match the release workspace: zk-tools and the SDK use one hasher crate.
 [patch."https://github.com/helius-labs/zolana"]
+spr-hasher = { path = "../../zolana-core/program-libs/hasher" }
+
+[patch.crates-io]
 spr-hasher = { path = "../../zolana-core/program-libs/hasher" }

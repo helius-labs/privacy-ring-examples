@@ -245,8 +245,17 @@ impl TestEnv {
         let transactions = self
             .localnet
             .client
-            .get_shielded_transactions_by_tags(vec![view_tag], None, None, None)?
-            .transactions;
+            .get_shielded_transactions_by_tags(
+                vec![view_tag],
+                None,
+                None,
+                zolana_client::HistoryFilters::default(),
+                None,
+            )?
+            .data
+            .into_iter()
+            .flat_map(|item| item.events)
+            .collect::<Vec<_>>();
         decrypt_spendable(&actor.shielded, &transactions, &self.assets()?)
             .map_err(|e| anyhow!("decrypt shielded UTXOs: {e:?}"))?
             .balances

@@ -4,7 +4,7 @@ use dvp_program::circuits::{
 };
 use solana_address::Address;
 use spr_program::{ProgramOwner, TxContext, ZkProgramCircuit};
-use zolana_client::{BlockingIndexer, BlockingRpc, ZolanaClient};
+use zolana_client::{BlockingIndexer, BlockingRpc, SprClient};
 use zolana_hasher::primitives::solana_owner_identity;
 use zolana_keypair::ShieldedKeypair;
 use zolana_transaction::instructions::transact::SppProofInputs;
@@ -112,7 +112,7 @@ impl SettleDvpTransaction {
     /// 2. Prove settle_dvp and build the instruction.
     pub fn prove<R: BlockingRpc, I: BlockingIndexer>(
         self,
-        client: &ZolanaClient<R, I>,
+        client: &SprClient<R, I>,
         tree: Address,
     ) -> Result<SettleDvp> {
         let private_tx_hash = self
