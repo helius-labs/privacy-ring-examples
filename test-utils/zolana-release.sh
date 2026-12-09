@@ -9,7 +9,7 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
 fi
 
 zolana_release=cli-v0.10.0
-# Published SDK versions and the release revision of the Go modules.
+# Published SDK versions and the release revision.
 # spr-hasher was unchanged in the 0.10.0 SDK release.
 zolana_sdk_version=0.10.0
 zolana_hasher_version=0.8.0
@@ -111,34 +111,14 @@ if errors:
 PY
 }
 
-# check_go_pins <go.mod>: fail unless the module requires gnark-sdk and every
-# Zolana Go module at the pseudo-version of zolana_revision.
-check_go_pins() {
-    local module=github.com/helius-labs/zolana/ suffix="-${zolana_revision:0:12}" bad sdk
-    bad=$(grep -F "$module" "$1" | grep -vF -- "$suffix" || true)
-    if [[ -n $bad ]]; then
-        echo "$1 requires a Zolana Go module at a version other than *$suffix:" >&2
-        echo "$bad" >&2
-        return 1
-    fi
-    sdk=$(grep -F "${module}sdk-libs/gnark-sdk " "$1" || true)
-    if [[ $sdk != *"$suffix"* ]]; then
-        echo "$1 does not require ${module}sdk-libs/gnark-sdk at *$suffix" >&2
-        return 1
-    fi
-}
-
 # check_all_pins <repo_dir>: check_pins for every tracked Cargo.toml (it skips
-# manifests that do not name Zolana), and check_go_pins for both gnark circuits.
+# manifests that do not name Zolana).
 check_all_pins() {
     local repo=$1 manifests manifest status=0
     manifests=$(git -C "$repo" ls-files '*Cargo.toml') || return 1
     while IFS= read -r manifest; do
         check_pins "$repo/$manifest" || status=1
     done <<<"$manifests"
-    for manifest in swap/gnark/prover/circuits/go.mod escrow/gnark/prover/circuits/go.mod; do
-        check_go_pins "$repo/$manifest" || status=1
-    done
     return "$status"
 }
 

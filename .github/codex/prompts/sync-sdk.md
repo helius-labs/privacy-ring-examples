@@ -10,10 +10,8 @@ Read sha and html_url from the payload section at the end of this prompt. Do not
 
 The workflow has already replaced the released SDK dependencies with the
 payload sha everywhere: the TS package and every Zolana dependency in each
-Cargo.toml (gnark, Xark and rust-client), removed the release-source patches,
-and refreshed their lockfiles. It also updated `zolana_revision` in
-`test-utils/zolana-release.sh`, and the gnark-sdk and prover/server
-pseudo-versions in both gnark `go.mod` files, and refreshed every lockfile.
+Cargo.toml in rust-client and refreshed the lockfiles. It also updated
+`zolana_revision` in `test-utils/zolana-release.sh`.
 Do not change any pin, manifest or lockfile; the workflow fails on any edit
 outside the allowlist, including new files.
 
@@ -22,7 +20,6 @@ outside the allowlist, including new files.
 - package name `@heliuslabs/spr`
 - typescript-client/package.json, typescript-client/pnpm-lock.yaml
 - rust-client/Cargo.toml and rust-client/Cargo.lock
-- swap/** and escrow/**, including their Cargo and Go pins
 - test-utils/**
 - READMEs, comments, formatting, CI YAML
 
@@ -36,7 +33,7 @@ outside the allowlist, including new files.
 ## Forbidden
 
 - new files, extra deps, format/README, improve/clarify
-- swap, escrow, test-utils, .github
+- test-utils, .github
 
 ## Done
 

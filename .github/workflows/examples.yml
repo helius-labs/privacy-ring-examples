@@ -7,10 +7,6 @@ on:
       - "devnet-e-tee-policy.json"
       - "rust-client/**"
       - "typescript-client/**"
-      - "swap/gnark/**"
-      - "swap/*.md"
-      - "escrow/gnark/**"
-      - "escrow/*.md"
       - "test-utils/**"
       - ".github/workflows/examples.yml"
   pull_request:
@@ -18,10 +14,6 @@ on:
       - "devnet-e-tee-policy.json"
       - "rust-client/**"
       - "typescript-client/**"
-      - "swap/gnark/**"
-      - "swap/*.md"
-      - "escrow/gnark/**"
-      - "escrow/*.md"
       - "test-utils/**"
       - ".github/workflows/examples.yml"
   workflow_dispatch:
@@ -32,7 +24,6 @@ concurrency:
 
 env:
   AGAVE_VERSION: v4.0.2
-  SBF_TOOLS_VERSION: v1.54
 
 jobs:
   rust-client:
@@ -90,153 +81,6 @@ jobs:
       - name: Check examples
         run: pnpm check
 
-  swap-gnark:
-    name: test / swap/gnark
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      # The four crates have no workspace; their host builds share one target
-      # directory. The SBF build keeps program/target, where the program tests
-      # read the program from.
-      CARGO_TARGET_DIR: ${{ github.workspace }}/examples/swap/gnark/target/host
-    defaults:
-      run:
-        working-directory: examples/swap/gnark
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: examples
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo build
-        uses: Swatinem/rust-cache@v2
-        with:
-          cache-on-failure: true
-          workspaces: |
-            examples/swap/gnark/test -> ../target/host
-            examples/swap/gnark/program -> target
-
-      - name: Install Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.3"
-          cache-dependency-path: examples/swap/gnark/prover/circuits/go.sum
-
-      - name: Install Anza (Solana) CLI
-        run: |
-          sh -c "$(curl -sSfL https://release.anza.xyz/${AGAVE_VERSION}/install)"
-          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
-
-      - name: Install pinned SBF platform tools
-        working-directory: examples/swap/gnark/program
-        run: CARGO_TARGET_DIR="$PWD/target" cargo build-sbf --tools-version "$SBF_TOOLS_VERSION" --install-only
-
-      - name: Check formatting
-        run: |
-          for crate in program prover sdk test; do
-            cargo fmt --manifest-path "$crate/Cargo.toml" -- --check
-          done
-
-      - name: Run clippy
-        run: |
-          for crate in program prover sdk test; do
-            cargo clippy --manifest-path "$crate/Cargo.toml" --all-targets -- -D warnings
-          done
-
-      - name: Build swap program (SBF)
-        working-directory: examples/swap/gnark/program
-        run: CARGO_TARGET_DIR="$PWD/target" cargo build-sbf --tools-version "$SBF_TOOLS_VERSION" -- --features bpf-entrypoint
-
-      - name: Run program tests
-        run: cargo test --release --manifest-path program/Cargo.toml
-
-      # The SDK's circuit tests prove with these keys; they must be the
-      # pinned insecure test keys.
-      - name: Generate and check the insecure test keys
-        run: |
-          for circuit in make take cancel; do
-            cargo run --release --manifest-path prover/Cargo.toml --bin swap-prover-setup -- \
-              "$circuit" "$PWD/build/gnark/$circuit" --insecure-test-keys
-          done
-          scripts/check-keys.sh
-
-      - name: Run prover tests
-        run: cargo test --release --manifest-path prover/Cargo.toml
-
-      - name: Run SDK and circuit tests
-        run: cargo test --release --manifest-path sdk/Cargo.toml
-
-  escrow-gnark:
-    name: test / escrow/gnark
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: examples/escrow/gnark
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: examples
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache cargo build
-        uses: Swatinem/rust-cache@v2
-        with:
-          cache-on-failure: true
-          workspaces: examples/escrow/gnark
-
-      - name: Install Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.3"
-          cache-dependency-path: examples/escrow/gnark/prover/circuits/go.sum
-
-      - name: Install Anza (Solana) CLI
-        run: |
-          sh -c "$(curl -sSfL https://release.anza.xyz/${AGAVE_VERSION}/install)"
-          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
-
-      - name: Install pinned SBF platform tools
-        working-directory: examples/escrow/gnark/program
-        run: cargo build-sbf --tools-version "$SBF_TOOLS_VERSION" --install-only
-
-      - name: Check formatting
-        run: cargo fmt --all -- --check
-
-      - name: Run clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
-
-      - name: Build escrow program (SBF)
-        working-directory: examples/escrow/gnark/program
-        run: cargo build-sbf --tools-version "$SBF_TOOLS_VERSION" -- --features bpf-entrypoint
-
-      - name: Run program tests
-        run: cargo test --release -p timelock-escrow-program
-
-      # The SDK's circuit tests prove with these keys; they must be the
-      # pinned insecure test keys.
-      - name: Generate and check the insecure test keys
-        run: |
-          for circuit in escrow withdraw; do
-            cargo run --release -p timelock-escrow-prover --bin timelock-escrow-prover-setup -- \
-              "$circuit" "$PWD/build/gnark/$circuit" --insecure-test-keys
-          done
-          scripts/check-keys.sh
-
-      - name: Run prover tests
-        run: cargo test --release -p timelock-escrow-prover
-
-      - name: Run SDK and circuit tests
-        run: cargo test --release -p timelock-escrow-sdk
-
   release-integration:
     name: test / release binaries
     runs-on: ubuntu-latest
@@ -252,22 +96,11 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.3"
-          cache-dependency-path: |
-            examples/swap/gnark/prover/circuits/go.sum
-            examples/escrow/gnark/prover/circuits/go.sum
-
       - name: Cache Rust builds
         uses: Swatinem/rust-cache@v2
         with:
           cache-on-failure: true
-          workspaces: |
-            examples/swap/gnark/test -> ../../../target/integration
-            examples/swap/gnark/program
-            examples/escrow/gnark
+          workspaces: examples/rust-client -> ../target/integration
 
       # run-release-tests.sh installs the pinned release CLI into a directory
       # named after the release, and the CLI downloads the prover, Photon,
@@ -304,7 +137,7 @@ jobs:
           sh -c "$(curl -sSfL https://release.anza.xyz/${AGAVE_VERSION}/install)"
           echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
 
-      - name: Run client, swap, and escrow integration tests against the release binaries
+      - name: Run client integration tests against the release binaries
         run: bash test-utils/run-release-tests.sh
 
       - name: Upload localnet logs

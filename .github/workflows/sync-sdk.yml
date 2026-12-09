@@ -68,11 +68,6 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.3"
-          cache: false
-
       - name: Record before pins
         id: before
         run: |
@@ -85,8 +80,8 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       # Replace the released SDK dependencies with one Zolana commit in the
-      # Cargo manifests, zolana_revision in test-utils/zolana-release.sh and
-      # the gnark circuits' Go pseudo-versions. zolana_release is not bumped,
+      # Cargo manifests and zolana_revision in test-utils/zolana-release.sh.
+      # zolana_release is not bumped,
       # so the PR opens as a draft until a release built from the commit is
       # pinned by hand (see test-utils/zolana-release.sh).
       - name: Bump SDK pins
@@ -140,27 +135,6 @@ jobs:
           for lock in $(git ls-files '*Cargo.lock'); do
             cargo metadata --format-version 1 --manifest-path "$(dirname "$lock")/Cargo.toml" > /dev/null
           done
-          # The circuits modules require the gnark FFI bridge without a replace;
-          # Go tooling needs one, so point it at the bridge of the new commit
-          # while bumping. Name a circuit package of prover/server, not its
-          # module root: the root is the prover server, whose GPU backend
-          # imports a private module.
-          bridge="$(cargo metadata --format-version 1 --manifest-path escrow/gnark/Cargo.toml | python3 -c '
-          import json, os, sys
-          packages = json.load(sys.stdin)["packages"]
-          build = next(p for p in packages if p["name"] == "spr-gnark-ffi-prover-build")
-          print(os.path.join(os.path.dirname(build["manifest_path"]), "go"))
-          ')"
-          for circuits in swap/gnark/prover/circuits escrow/gnark/prover/circuits; do
-            (
-              cd "$circuits"
-              go mod edit -replace "zolana/gnarkffiprover=$bridge"
-              go get "github.com/helius-labs/zolana/sdk-libs/gnark-sdk@$SHA" \
-                "github.com/helius-labs/zolana/prover/server/circuits/gadget@$SHA"
-              go mod tidy
-              go mod edit -dropreplace zolana/gnarkffiprover
-            )
-          done
           bash -c 'set -euo pipefail; source test-utils/zolana-release.sh; check_all_pins .'
           # The guard compares the Codex edits against this tree.
           git add -A
@@ -173,13 +147,6 @@ jobs:
           set -euo pipefail
           (cd typescript-client && pnpm check)
           (cd rust-client && cargo check --all-targets --locked)
-          # escrow/gnark and swap/gnark commit no lockfile.
-          (cd escrow/gnark && cargo check --workspace --all-targets)
-          for crate in program prover sdk test; do
-            cargo check --all-targets --manifest-path "swap/gnark/$crate/Cargo.toml"
-          done
-          (cd escrow/xark && cargo check --workspace --all-targets --locked)
-          (cd swap/xark && cargo check --workspace --all-targets --locked)
 
       - name: Codex compile fix
         if: steps.check.outcome == 'failure'
@@ -202,13 +169,6 @@ jobs:
           set -euo pipefail
           (cd typescript-client && pnpm check)
           (cd rust-client && cargo check --all-targets --locked)
-          # escrow/gnark and swap/gnark commit no lockfile.
-          (cd escrow/gnark && cargo check --workspace --all-targets)
-          for crate in program prover sdk test; do
-            cargo check --all-targets --manifest-path "swap/gnark/$crate/Cargo.toml"
-          done
-          (cd escrow/xark && cargo check --workspace --all-targets --locked)
-          (cd swap/xark && cargo check --workspace --all-targets --locked)
 
       # Only the two example sources may differ from the bumped tree: a pin,
       # dependency, replace or new file the Codex step adds fails the guard.
@@ -259,14 +219,14 @@ jobs:
 
             ## After
             - TS pin git+https://github.com/helius-labs/zolana.git#${{ steps.payload.outputs.sha }}&path:/sdk-libs/ts
-            - Zolana rev ${{ steps.payload.outputs.sha }} in every Cargo.toml, `zolana_revision` and both gnark `go.mod` files
+            - Zolana rev ${{ steps.payload.outputs.sha }} in every Cargo.toml and `zolana_revision`
 
             ## Before merging
             `zolana_release` in `test-utils/zolana-release.sh` still names the old
             release, so the CLI, prover and programs the tests run no longer match
             these crates. This PR stays a draft until a release built from this
             commit is pinned by hand: `zolana_release`, its SHA256SUMS digest and the
-            READMEs, benchmarks and manifest comments that name the release or
+            READMEs and manifest comments that name the release or
             commit. Close it if no release is built from this commit.
             Pin the release by hand in a separate commit on top of this PR, or close
             it and re-dispatch; a re-dispatch rebuilds `sync/sdk` from base and
