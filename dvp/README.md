@@ -35,8 +35,8 @@ settlement, reclaim, cancellation and rejection with each flow inlined.
 Use Rust 1.95.0, Node.js 24 or newer, `wasm-pack`, Agave with SBF platform
 tools v1.54, and Go for the localnet services. `rust-toolchain.toml` pins the compiler used to
 generate the checked bytecode. The workspace uses Zolana
-[`98948daa1`](https://github.com/helius-labs/zolana/commit/98948daa1d4043515387041ab42e15961799058d),
-pinned as a Git revision, and the crates.io Xark 0.3.0 release that Zolana
+[`98948daa1`](https://github.com/helius-labs/zolana/commit/275ead1d9898ae66665b0d39cb919d477a11241c),
+pinned as a Git revision, and the crates.io Xark 0.3.1 release that Zolana
 uses. The setup script checks out the SDK under `.tools/`, checks that the SDK
 and this workspace use the same Xark release, and builds the Zolana and Xark
 CLIs; Zolana builds its CLIs from the Xark fork at

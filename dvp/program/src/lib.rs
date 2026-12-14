@@ -56,7 +56,7 @@ mod entrypoint {
     pinocchio::entrypoint!(crate::process_instruction);
 }
 
-pinocchio::address::declare_id!("8ErdEhvg1NgRzzZRSw3Lx4z4rDEruc6Bjwzn7WVooUMx");
+pinocchio::address::declare_id!("dvp1yeYrxQfXwwVam6Efm7HdHiHhWPij79FqtDhxcnj");
 
 #[cfg(not(feature = "build-circuits"))]
 pub fn process_instruction(

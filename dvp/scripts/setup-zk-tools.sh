@@ -3,9 +3,9 @@
 set -euo pipefail
 
 dvp=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-zolana_revision=98948daa1d4043515387041ab42e15961799058d
-xark_version=0.3.0
-xark_cli_revision=13c3f0c28eb202bc34f075ee5414a01c3cac51b8
+zolana_revision=275ead1d9898ae66665b0d39cb919d477a11241c
+xark_version=0.3.1
+xark_cli_revision=a2021cde1f612657804b49ef8dfda40b5972b83d
 
 checkout() {
     local repository=$1 revision=$2 directory=$3
@@ -35,8 +35,8 @@ check_pins() {
     done
 }
 
-checkout https://github.com/helius-labs/zolana.git "$zolana_revision" "$dvp/.tools/zolana"
-check_pins https://github.com/helius-labs/zolana "$zolana_revision" "$dvp/Cargo.toml"
+checkout https://github.com/helius-labs/privacy-rings.git "$zolana_revision" "$dvp/.tools/zolana"
+check_pins https://github.com/helius-labs/privacy-rings "$zolana_revision" "$dvp/Cargo.toml"
 # The SDK and this workspace must share the released Xark crates; only the
 # Zolana CLI builds from the Xark fork.
 check_pins https://github.com/ananas-block/xark "$xark_cli_revision" "$dvp/.tools/zolana/Cargo.toml"

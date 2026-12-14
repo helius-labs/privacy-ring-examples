@@ -73,6 +73,7 @@ fn spp() -> TransactIxData {
         tx_viewing_pk: [2; 33],
         salt: [3; 16],
         proof: TransactProof::zeroed(),
+        attestation: None,
         inputs: vec![InputUtxo {
             nullifier_hash: [6; 32],
             tree_index: 0,

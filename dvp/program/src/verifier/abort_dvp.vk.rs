@@ -21,7 +21,7 @@ pub const VERIFYINGKEY: Groth16Verifyingkey = Groth16Verifyingkey {
 	vk_delta_g2: [29u8, 9u8, 219u8, 217u8, 231u8, 252u8, 187u8, 69u8, 115u8, 114u8, 147u8, 226u8, 233u8, 141u8, 94u8, 108u8, 57u8, 30u8, 51u8, 2u8, 55u8, 111u8, 54u8, 37u8, 141u8, 119u8, 22u8, 173u8, 45u8, 157u8, 75u8, 61u8, 47u8, 248u8, 0u8, 214u8, 25u8, 177u8, 180u8, 210u8, 103u8, 146u8, 79u8, 194u8, 124u8, 247u8, 34u8, 22u8, 12u8, 120u8, 187u8, 91u8, 236u8, 77u8, 227u8, 185u8, 30u8, 249u8, 223u8, 113u8, 59u8, 45u8, 141u8, 60u8, 9u8, 123u8, 188u8, 200u8, 118u8, 43u8, 209u8, 73u8, 193u8, 128u8, 120u8, 207u8, 144u8, 18u8, 247u8, 58u8, 134u8, 156u8, 158u8, 121u8, 211u8, 61u8, 78u8, 213u8, 234u8, 48u8, 59u8, 154u8, 42u8, 71u8, 170u8, 212u8, 37u8, 113u8, 235u8, 56u8, 249u8, 92u8, 213u8, 82u8, 103u8, 126u8, 211u8, 0u8, 192u8, 0u8, 177u8, 84u8, 85u8, 96u8, 175u8, 61u8, 111u8, 96u8, 255u8, 204u8, 55u8, 152u8, 37u8, 126u8, 188u8, 190u8, 252u8, 183u8],
 
 	vk_ic: &[
-		[8u8, 255u8, 90u8, 61u8, 135u8, 144u8, 115u8, 35u8, 42u8, 61u8, 28u8, 79u8, 254u8, 4u8, 127u8, 191u8, 253u8, 23u8, 81u8, 172u8, 221u8, 49u8, 73u8, 77u8, 23u8, 226u8, 8u8, 85u8, 8u8, 30u8, 49u8, 34u8, 47u8, 244u8, 234u8, 1u8, 221u8, 205u8, 110u8, 1u8, 38u8, 42u8, 227u8, 254u8, 101u8, 72u8, 69u8, 118u8, 9u8, 216u8, 235u8, 172u8, 158u8, 115u8, 167u8, 213u8, 253u8, 245u8, 85u8, 231u8, 127u8, 70u8, 144u8, 239u8],
+		[5u8, 121u8, 143u8, 211u8, 91u8, 148u8, 246u8, 107u8, 50u8, 243u8, 92u8, 70u8, 253u8, 68u8, 70u8, 50u8, 67u8, 246u8, 108u8, 228u8, 170u8, 247u8, 204u8, 187u8, 137u8, 113u8, 180u8, 87u8, 6u8, 14u8, 15u8, 172u8, 6u8, 66u8, 0u8, 124u8, 153u8, 157u8, 50u8, 107u8, 162u8, 203u8, 88u8, 245u8, 6u8, 16u8, 67u8, 185u8, 75u8, 241u8, 237u8, 239u8, 58u8, 103u8, 233u8, 188u8, 27u8, 36u8, 251u8, 32u8, 157u8, 14u8, 140u8, 178u8],
 		[37u8, 72u8, 214u8, 250u8, 70u8, 63u8, 141u8, 33u8, 112u8, 158u8, 6u8, 211u8, 116u8, 134u8, 109u8, 31u8, 133u8, 214u8, 76u8, 148u8, 31u8, 155u8, 93u8, 29u8, 31u8, 180u8, 66u8, 234u8, 66u8, 127u8, 223u8, 240u8, 42u8, 140u8, 97u8, 214u8, 120u8, 242u8, 216u8, 158u8, 59u8, 116u8, 250u8, 229u8, 92u8, 244u8, 41u8, 33u8, 30u8, 225u8, 200u8, 0u8, 86u8, 48u8, 136u8, 36u8, 254u8, 103u8, 117u8, 119u8, 232u8, 254u8, 42u8, 158u8],
 	],
 
@@ -31,7 +31,7 @@ pub const VERIFYINGKEY: Groth16Verifyingkey = Groth16Verifyingkey {
 /// SHA-256 of the proving key file this verifying key was generated with.
 #[allow(dead_code)]
 #[rustfmt::skip]
-pub const VERIFYINGKEY_PROVING_KEY_SHA256: [u8; 32] = [24u8, 109u8, 226u8, 157u8, 181u8, 143u8, 130u8, 60u8, 189u8, 214u8, 87u8, 23u8, 22u8, 170u8, 121u8, 89u8, 160u8, 127u8, 103u8, 202u8, 73u8, 41u8, 56u8, 91u8, 172u8, 177u8, 189u8, 124u8, 136u8, 51u8, 84u8, 12u8];
+pub const VERIFYINGKEY_PROVING_KEY_SHA256: [u8; 32] = [92u8, 133u8, 238u8, 229u8, 114u8, 194u8, 51u8, 28u8, 121u8, 67u8, 252u8, 222u8, 119u8, 76u8, 139u8, 54u8, 80u8, 112u8, 141u8, 62u8, 25u8, 238u8, 218u8, 115u8, 229u8, 231u8, 41u8, 91u8, 195u8, 42u8, 133u8, 171u8];
 
 /// `true` for a test setup whose secret randomness is public or untrusted:
 /// whoever knows it can make this key accept a proof for any public
@@ -43,11 +43,11 @@ pub const VERIFYINGKEY_INSECURE_TEST_SETUP: bool = true;
 /// The two consts above as a delimited string, exported so it stays in
 /// the program binary; read it back with
 /// `groth16_solana::vk::setup::find_setup_txts`.
-#[unsafe(export_name = "groth16_solana_vk_setup_1af9b13dbf4308b2")]
+#[unsafe(export_name = "groth16_solana_vk_setup_1f3b3ce6d8d88e69")]
 #[rustfmt::skip]
-pub static VERIFYINGKEY_SETUP_TXT: &str = "=======BEGIN GROTH16 VK SETUP V1=======\x00name\x00VERIFYINGKEY\x00insecure_test_setup\x00true\x00proving_key_sha256\x00186de29db58f823cbdd6571716aa7959a07f67ca4929385bacb1bd7c8833540c\x00=======END GROTH16 VK SETUP V1=======\x00";
+pub static VERIFYINGKEY_SETUP_TXT: &str = "=======BEGIN GROTH16 VK SETUP V1=======\x00name\x00VERIFYINGKEY\x00insecure_test_setup\x00true\x00proving_key_sha256\x005c85eee572c2331c7943fcde774c8b3650708d3e19eeda73e5e7295bc32a85ab\x00=======END GROTH16 VK SETUP V1=======\x00";
 
 #[cfg(not(feature = "insecure-test-setup"))]
 compile_error!("VERIFYINGKEY comes from an insecure test setup: whoever knows its setup randomness can make it accept a proof for any public inputs. Enable the `insecure-test-setup` feature only in test builds, not for a devnet or mainnet deployment.");
-pub const ZOLANA_VK_SHA256: &str = "08eebbf060002c462ac7af7604d9180a1730aff1c3067838343d729e6ea84703";
-pub const ZOLANA_CIRCUIT_DIGEST: &str = "0bf2a8558bb7e7db24080d7c1c27cbfd";
+pub const ZOLANA_VK_SHA256: &str = "c0a1d567fa301d6e2fe2188ecbb6af6dacae920b6e3621ad86844b1cd56d88e4";
+pub const ZOLANA_CIRCUIT_DIGEST: &str = "ac34af3a99f6d85489fe8f8b2d8057a7";
