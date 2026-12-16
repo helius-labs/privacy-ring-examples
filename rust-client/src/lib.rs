@@ -58,7 +58,7 @@ impl SetupContext {
             Some("mainnet.helius-rpc.com") => TeeNetwork::Mainnet,
             _ => return Ok(prover),
         };
-        Ok(prover.with_signed_tee(SignedTeePolicy::for_network(network)))
+        Ok(prover.with_tee(SignedTeePolicy::for_network(network)))
     }
 
     pub fn client(&self) -> Result<SprClient<SolanaRpc>> {

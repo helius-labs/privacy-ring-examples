@@ -11,10 +11,7 @@ TypeScript client examples for `@heliuslabs/spr`.
 ## Setup
 
 Install Node.js 24+ and pnpm. The SDK is pinned to the published npm release
-`@heliuslabs/spr@0.9.0-alpha`. It predates two changes in the deployed 1.0
-programs that these examples do not use: the per-tree fee defaults of
-`createTreeInstructions` (#533) and the user-registry `update_keys` data of
-`buildKeyUpdateTransaction` (#591).
+`@heliuslabs/spr@0.10.0-alpha`.
 
 ```bash
 pnpm install
