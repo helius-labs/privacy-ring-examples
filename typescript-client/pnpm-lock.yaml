@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@heliuslabs/spr':
-        specifier: 0.9.0-alpha
-        version: 0.9.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)
+        specifier: 0.10.0-alpha
+        version: 0.10.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)
       '@solana-program/system':
         specifier: 0.14.1
         version: 0.14.1(@solana/kit@8.3.0(typescript@7.0.2))
@@ -195,22 +195,23 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@heliuslabs/spr@0.9.0-alpha':
-    resolution: {integrity: sha512-mQVsBnO+Fv/XDlGFAab+ic3Cx0m7nZRd7lRQSNHpR0EhCWZXwPg+2ZLOQkLIzgdum2WFVcWeM0nQqxP098H1Hg==}
+  '@heliuslabs/spr@0.10.0-alpha':
+    resolution: {integrity: sha512-ozPLL28sSXmWGhpmtcMG34OdJsFCT44iT/VO5mjOhZlf0O9CgNXq8tfWCJeJvkCxLcht2ye2JoeTlI1bll/9pQ==}
     engines: {node: ^22.12.0 || >=24}
     peerDependencies:
       '@solana/kit': ^8.3.0
 
-  '@hpke/common@1.10.1':
-    resolution: {integrity: sha512-moJwhmtLtuxiUzzNp1jpfBfx8yefKoO9D/RCR9dmwrnc7qjJqId1rEtQz+lSlU5cabX8daToMSx/7HayXOiaFw==}
+  '@hpke/common@1.13.0':
+    resolution: {integrity: sha512-PqaJR89RWJQmt/WOGuBLrcrtXtEMbWu91XIbxDjKDTDgKvqvhlxOzQ9BAf9a0Q+yqqbTtQ0pK6KUyVi2WMehbA==}
     engines: {node: '>=16.0.0'}
 
   '@hpke/core@1.9.0':
     resolution: {integrity: sha512-pFxWl1nNJeQCSUFs7+GAblHvXBCjn9EPN65vdKlYQil2aURaRxfGMO6vBKGqm1YHTKwiAxJQNEI70PbSowMP9Q==}
     engines: {node: '>=16.0.0'}
 
-  '@lightprotocol/hasher.rs@0.2.1':
-    resolution: {integrity: sha512-uslXM+t8kIOeQKccS8eJIPhVglnaIrz06AUVYJjeR9RHM/26KFEKK431a5mBxvaAwVhRLM0s9ZFN+C9wKgNAjA==}
+  '@hpke/hybridkem-x-wing@0.7.1':
+    resolution: {integrity: sha512-8BdZnfIagg8MFuShruSbVuj7/ujg63eNaRx/EE8dJzMg1keh2Vm8BPAigEu5Zzskgu9zv001yHYdV7PK8K0+aA==}
+    engines: {node: '>=16.0.0'}
 
   '@noble/ciphers@2.2.0':
     resolution: {integrity: sha512-Z6pjIZ/8IJcCGzb2S/0Px5J81yij85xASuk1teLNeg75bfT07MV3a/O2Mtn1I2se43k3lkVEcFaR10N4cgQcZA==}
@@ -956,6 +957,10 @@ packages:
   minimalistic-crypto-utils@1.0.1:
     resolution: {integrity: sha512-JIYlbt6g8i5jKfJ3xz7rF0LXmv2TkDxBLUkiBeZ7bAx4GnnNMr8xFpGnOxn6GhTEHx3SjRrZEoU+j04prX1ktg==}
 
+  mlkem@2.7.2:
+    resolution: {integrity: sha512-oXYAlmmosZ2bfe75Hb8zr3Egr3KDH5i0dq3Tlx8bqGwvh4BpGxN1GUFc3zmpl/X+vk4QOh89xmpHbhFrQ+nI3g==}
+    engines: {node: '>=16.0.0'}
+
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
     engines: {node: 4.x || >=6.0.0}
@@ -1112,10 +1117,10 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@heliuslabs/spr@0.9.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)':
+  '@heliuslabs/spr@0.10.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)':
     dependencies:
       '@hpke/core': 1.9.0
-      '@lightprotocol/hasher.rs': 0.2.1
+      '@hpke/hybridkem-x-wing': 0.7.1
       '@noble/ciphers': 2.2.0
       '@noble/curves': 2.2.0
       '@noble/hashes': 2.2.0
@@ -1132,13 +1137,16 @@ snapshots:
       - encoding
       - typescript
 
-  '@hpke/common@1.10.1': {}
+  '@hpke/common@1.13.0': {}
 
   '@hpke/core@1.9.0':
     dependencies:
-      '@hpke/common': 1.10.1
+      '@hpke/common': 1.13.0
 
-  '@lightprotocol/hasher.rs@0.2.1': {}
+  '@hpke/hybridkem-x-wing@0.7.1':
+    dependencies:
+      '@hpke/common': 1.13.0
+      mlkem: 2.7.2
 
   '@noble/ciphers@2.2.0': {}
 
@@ -1894,6 +1902,8 @@ snapshots:
   minimalistic-assert@1.0.1: {}
 
   minimalistic-crypto-utils@1.0.1: {}
+
+  mlkem@2.7.2: {}
 
   node-fetch@2.7.0:
     dependencies:

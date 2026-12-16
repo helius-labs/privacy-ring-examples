@@ -37,35 +37,24 @@
 
 ## Documentation
 
-CI runs all five Rust and TypeScript client examples and the swap (take and
-cancel) and timelock escrow flows of both implementations: the gnark ones in
-the `examples` workflow and the Xark ones in `swap-xark` and `escrow-xark`.
-All Rust examples and the Rust client use the published Zolana SDK 0.10.0
-crates; `spr-hasher` remains at 0.8.0. The tests use no unpublished Zolana
-crates: their shared helpers live in [`test-utils/`](test-utils/). The
-profiler stays at the release's Git revision because its published 0.1.1 lacks
-Mollusk support.
-The Xark implementations use Xark 0.3.1; see [`swap/README.md`](swap/README.md)
-and [`escrow/README.md`](escrow/README.md).
-The TypeScript client uses the npm release `@heliuslabs/spr@0.9.0-alpha`,
-which has the paged indexer API of the `cli-v0.10.0` Photon. It predates the
-deployed 1.0 programs' per-tree fee defaults and user-registry `update_keys`
-data, which the examples do not use; a matching npm release replaces it.
-The gnark circuits fetch the Go modules
-`github.com/helius-labs/zolana/sdk-libs/gnark-sdk` and `prover/server` at the
-release commit `c16997e`. The integration tests run against the `cli-v0.10.0` release: its
-CLI is checked against the release's `SHA256SUMS`, and `zolana dev artifacts`
-downloads the prover, Photon and the deployed `shielded-pool-v1.0.0` program
-it pins and checks their SHA-256, and downloads surfpool and checks its
-version. The deployed `user-registry-v1.0.0` program is pinned by SHA-256 in
+The Rust client uses the published Zolana SDK 0.11.0 crates, and the TypeScript
+client uses `@heliuslabs/spr@0.10.0-alpha`. Rust requires version 1.97.1 or newer.
+The dependency lockfiles record the resolved releases.
+
+The localnet test runner still uses the `cli-v0.10.0` release artifacts.
+Its CLI is checked against the release's `SHA256SUMS`, and `zolana dev artifacts`
+downloads the prover, Photon and the `shielded-pool-v1.0.0` program it pins
+and checks their SHA-256, and downloads surfpool and checks its version.
+The `user-registry-v1.0.0` program is pinned by SHA-256 in
 [`test-utils/zolana-release.sh`](test-utils/zolana-release.sh).
-Nothing clones or builds Zolana.
+These localnet artifacts predate the client SDK releases; devnet validation
+uses the deployed services and programs.
 The shielded-pool program ID is
 `ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW`; accounts and notes from
 earlier program IDs are not migrated.
 
-To run the same tests locally on darwin-arm64 or linux-x64, install Rust,
-Go 1.27.3+, and the Solana CLI with `cargo build-sbf`. Install the TypeScript
+To run the same tests locally on darwin-arm64 or linux-x64, install Rust 1.97.1 or newer
+and the Solana CLI. Install the TypeScript
 dependencies with `cd typescript-client && pnpm install --frozen-lockfile`,
 then run from the repository root:
 
@@ -73,8 +62,7 @@ then run from the repository root:
 bash test-utils/run-release-tests.sh
 ```
 
-The runner installs the release CLI and artifacts, builds the two example
-programs, generates the examples' insecure test proving keys, and starts
+The runner installs the release CLI and artifacts and starts
 isolated validators and indexers. The protocol prover downloads its pinned keys
 as needed. `ZOLANA_PORT_OFFSET` and `ZOLANA_PROVER_URL` move its ports.
 Logs are retained under `target/release-tests/processes/logs` and uploaded by CI.

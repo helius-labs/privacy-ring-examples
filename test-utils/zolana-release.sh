@@ -9,11 +9,11 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
 fi
 
 zolana_release=cli-v0.10.0
-# Published SDK versions and the release revision.
-# spr-hasher was unchanged in the 0.10.0 SDK release.
-zolana_sdk_version=0.10.0
-zolana_hasher_version=0.8.0
-zolana_revision=c16997e04f804cc7fe09e69529b062788cd89dcc
+# Published Rust SDK versions and the corresponding SDK source revision.
+# All published Rust SDK crates, including spr-hasher, use 0.11.0.
+zolana_sdk_version=0.11.0
+zolana_hasher_version=0.11.0
+zolana_revision=0c181cfdd7e68d794145617f692d5a5c2a874e9c
 # Digest of the release's SHA256SUMS, which pins the CLI binaries.
 zolana_sha256sums_sha256=428a072b10f39115b7e2cb9cdfb3310b724f722b3a5a040729876ec936e904cb
 # `zolana dev artifacts` does not fetch the user registry; this is the

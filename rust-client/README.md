@@ -10,6 +10,8 @@
 
 ## Setup
 
+Use Rust 1.97.1 or newer. The client uses the published Zolana SDK 0.11.0 crates.
+
 Copy the env template and set your [Helius API key](https://dashboard.helius.dev/):
 
 ```bash
