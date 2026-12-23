@@ -6025,9 +6025,9 @@ dependencies = [
 
 [[package]]
 name = "spr-api"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0656461aa10912e8341162542c388d0b9bf51e019dba5d769f2e9256e09f08a1"
+checksum = "9c021784ba1edb282afef77bffef5cc8c589e0fe95ef4e7af02841c614d7ffc4"
 dependencies = [
  "http",
  "reqwest",
@@ -6041,9 +6041,9 @@ dependencies = [
 
 [[package]]
 name = "spr-client"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cace2a362465af7257d90ed8230f1b1c2b9f608cf88de6f901cac142799165e5"
+checksum = "1729755473392166fbc1e83922928932af65e9495e0a41801d44c2ab008a5a08"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -6096,9 +6096,9 @@ dependencies = [
 
 [[package]]
 name = "spr-event"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0d556018bc72571d73724d29a893c7c4efa06f7a716ddb87be67dcbbc718c48"
+checksum = "d72f6139f67499e76f27fdb1f3e5ac8e6d258126054c448e182570f327e60bcb"
 dependencies = [
  "borsh",
  "wincode",
@@ -6106,9 +6106,9 @@ dependencies = [
 
 [[package]]
 name = "spr-event-parser"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0945e0385282c10d81192636f3a3e7b1d8ec921c8215a2854b4d84dd1b67a981"
+checksum = "0edca00c16e939aa973f92f28ac00af5521d4902118d511ffd0b1bf4ddfd7f90"
 dependencies = [
  "borsh",
  "solana-pubkey 4.3.0",
@@ -6118,9 +6118,9 @@ dependencies = [
 
 [[package]]
 name = "spr-hasher"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "531c61203dbd002a59829de88da3a4fbee2e4c07a1f7382c4c9829ef9ff39d86"
+checksum = "96989a462ae464d7601a6439fed78adbe609ed344b776cb93e86f035b5683a0d"
 dependencies = [
  "ark-bn254 0.6.0",
  "ark-ff 0.6.0",
@@ -6135,9 +6135,9 @@ dependencies = [
 
 [[package]]
 name = "spr-indexer-api"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af2d2ea51376239f4ef1c74de7e47d2579516759b502b5e34b2d8893d84ef030"
+checksum = "0b3b0e07e7842f096dd5c9d6e978236faf58ff92a087f701f1bb533f7d977191"
 dependencies = [
  "base64 0.22.1",
  "bs58",
@@ -6149,9 +6149,9 @@ dependencies = [
 
 [[package]]
 name = "spr-instruction"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01b4122450c9685d90c6b29bcca7c7006ed7fe3c12951a555aac3838ae36d625"
+checksum = "bd20043b007649ebac14874087a56f85880d70aae0b1921cdd57fce42354f453"
 dependencies = [
  "solana-address 2.7.0",
  "solana-instruction 3.5.1",
@@ -6164,9 +6164,9 @@ dependencies = [
 
 [[package]]
 name = "spr-interface"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b60d7ec6c0f81d6b48a2cb39d9acee4bf259934f37d85d39a805598c2ccb443c"
+checksum = "f30aa6cdbcf3e0ad7a0c4bb1fa4e905eac2daa227958893b46c44c5bd4c14c87"
 dependencies = [
  "arrayvec",
  "borsh",
@@ -6184,9 +6184,9 @@ dependencies = [
 
 [[package]]
 name = "spr-keypair"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e14d53761f17eeb54588370aced0ec3990dfd5889713a55d830ff7e70c28080c"
+checksum = "1f71f4149e17884ba295f4f62c1c7a018cc61676cac8b1b851931e9cbc30a5e7"
 dependencies = [
  "aes 0.8.4",
  "bs58",
@@ -6209,9 +6209,9 @@ dependencies = [
 
 [[package]]
 name = "spr-merkle-tree"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "034e579e8bafc57238200704d6b424f6cf729fee5d3b9fd4a2ac2469fb4cb8ca"
+checksum = "6da56cbbba45a90bd4820c10c376ddaff09d77b9c205499aac1cc700e75668e3"
 dependencies = [
  "num-bigint",
  "num-traits",
@@ -6221,9 +6221,9 @@ dependencies = [
 
 [[package]]
 name = "spr-program"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ae774102efac89eff57b861bb4a524a5a5356607ee9858ee63657e59ffca057"
+checksum = "41d3d6eb92d239194027cb0ed8721029c92de8bfd8f880e80f1a87a36691dfde"
 dependencies = [
  "solana-address 2.7.0",
  "spr-hasher",
@@ -6234,9 +6234,9 @@ dependencies = [
 
 [[package]]
 name = "spr-program-test"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b305f73f00bd0c3fb55c177c825cd8727fbea2b1db02bda652d2fb36856e655f"
+checksum = "257af4f9d06ab181517b005d32c7e1e6b4352cc8de7a904e9d4b7ffbfc3d3290"
 dependencies = [
  "base64 0.22.1",
  "litesvm",
@@ -6270,9 +6270,9 @@ dependencies = [
 
 [[package]]
 name = "spr-protocol-instructions"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c8938f66e628927338fabf22eff8394df064ec9edea3002b7fb01069f246f2d"
+checksum = "67e637de2a60aeb252b07136e14f1f7fad3575c1578a51f5910e344e5ce51e48"
 dependencies = [
  "solana-address 2.7.0",
  "solana-instruction 3.5.1",
@@ -6283,9 +6283,9 @@ dependencies = [
 
 [[package]]
 name = "spr-prover-tee"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bc899f60ee80f3593261d61a5dfc4fd0234c15554bd760dd994b5a6ac52e12a"
+checksum = "971c7505fc8d8190a76fceb247d0d38099c8a712570ea94a27a8d1164c7cc02e"
 dependencies = [
  "aes-gcm 0.10.3",
  "ciborium",
@@ -6308,9 +6308,9 @@ dependencies = [
 
 [[package]]
 name = "spr-transaction"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b579c7cad1e8e9b462cbb352d3023dcc15c173b01527ac329ade39b3310ee6a"
+checksum = "6c80e5bb89b1f81a7e6bb8e5dda7dedc4d31152d64d3a4212a3d1d432c34a88f"
 dependencies = [
  "borsh",
  "num-bigint",
@@ -6327,9 +6327,9 @@ dependencies = [
 
 [[package]]
 name = "spr-tree"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d56d5ca39e1673ac31df3a6b7e17bd8178189e26ce7aa9f5fc032377220f1ae"
+checksum = "bb5af86710b07a2499e76f6f216111185ef37c9563998cd23b2cdabd5c579c56"
 dependencies = [
  "borsh",
  "bytemuck",
@@ -6343,9 +6343,9 @@ dependencies = [
 
 [[package]]
 name = "spr-user-registry-interface"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d9a2f451ce4b41b0660f87768fde210199458937cf92d018991947bea624778"
+checksum = "dfabd4d2e52c8e877e3c2b2edf25777abc3bc287041ac3988048ca85da55d025"
 dependencies = [
  "borsh",
  "solana-instruction 3.5.1",

@@ -11,7 +11,7 @@ TypeScript client examples for `@heliuslabs/spr`.
 ## Setup
 
 Install Node.js 24+ and pnpm. The SDK is pinned to the published npm release
-`@heliuslabs/spr@0.10.0-alpha`.
+`@heliuslabs/spr@0.10.1-alpha`.
 
 ```bash
 pnpm install

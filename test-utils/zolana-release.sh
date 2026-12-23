@@ -10,10 +10,10 @@ fi
 
 zolana_release=cli-v0.10.0
 # Published Rust SDK versions and the corresponding SDK source revision.
-# All published Rust SDK crates, including spr-hasher, use 0.11.0.
-zolana_sdk_version=0.11.0
-zolana_hasher_version=0.11.0
-zolana_revision=0c181cfdd7e68d794145617f692d5a5c2a874e9c
+# All published Rust SDK crates, including spr-hasher, use 0.11.1.
+zolana_sdk_version=0.11.1
+zolana_hasher_version=0.11.1
+zolana_revision=c375335287c7d6b2138fcd49e45f5d6641db6148
 # Digest of the release's SHA256SUMS, which pins the CLI binaries.
 zolana_sha256sums_sha256=428a072b10f39115b7e2cb9cdfb3310b724f722b3a5a040729876ec936e904cb
 # `zolana dev artifacts` does not fetch the user registry; this is the
