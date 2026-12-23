@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@heliuslabs/spr':
-        specifier: 0.10.0-alpha
-        version: 0.10.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)
+        specifier: 0.10.1-alpha
+        version: 0.10.1-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)
       '@solana-program/system':
         specifier: 0.14.1
         version: 0.14.1(@solana/kit@8.3.0(typescript@7.0.2))
@@ -195,8 +195,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@heliuslabs/spr@0.10.0-alpha':
-    resolution: {integrity: sha512-ozPLL28sSXmWGhpmtcMG34OdJsFCT44iT/VO5mjOhZlf0O9CgNXq8tfWCJeJvkCxLcht2ye2JoeTlI1bll/9pQ==}
+  '@heliuslabs/spr@0.10.1-alpha':
+    resolution: {integrity: sha512-Y4Kt+G8hSaCPO1ds9Hh8Mm4xeEJq2QQaDVJLaDDl45H49H/4j8d8Uu7EOA03WGwSuDfefQbbM5KXxCkyc9im4Q==}
     engines: {node: ^22.12.0 || >=24}
     peerDependencies:
       '@solana/kit': ^8.3.0
@@ -1117,7 +1117,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@heliuslabs/spr@0.10.0-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)':
+  '@heliuslabs/spr@0.10.1-alpha(@solana/kit@8.3.0(typescript@7.0.2))(typescript@7.0.2)':
     dependencies:
       '@hpke/core': 1.9.0
       '@hpke/hybridkem-x-wing': 0.7.1

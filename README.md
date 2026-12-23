@@ -37,8 +37,8 @@
 
 ## Documentation
 
-The Rust client uses the published Zolana SDK 0.11.0 crates, and the TypeScript
-client uses `@heliuslabs/spr@0.10.0-alpha`. Rust requires version 1.97.1 or newer.
+The Rust client uses the published Zolana SDK 0.11.1 crates, and the TypeScript
+client uses `@heliuslabs/spr@0.10.1-alpha`. Rust requires version 1.97.1 or newer.
 The dependency lockfiles record the resolved releases.
 
 The localnet test runner still uses the `cli-v0.10.0` release artifacts.
