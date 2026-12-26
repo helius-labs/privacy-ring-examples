@@ -42,7 +42,28 @@ overflow-checks = true
 
 # Match the release workspace: zk-tools and the SDK use one hasher crate.
 [patch."https://github.com/helius-labs/zolana"]
+spr-account-checks = { path = "../../zolana-core/program-libs/account-checks" }
+spr-api = { path = "../../zolana-core/sdk-libs/spr-api" }
+spr-client = { path = "../../zolana-core/sdk-libs/client" }
+spr-event = { path = "../../zolana-core/program-libs/event" }
+spr-event-parser = { path = "../../zolana-core/sdk-libs/event" }
+spr-gnark-ffi-prover = { path = "../../zolana-core/sdk-libs/gnark-ffi-prover" }
+spr-gnark-ffi-prover-build = { path = "../../zolana-core/sdk-libs/gnark-ffi-prover/build-helper" }
 spr-hasher = { path = "../../zolana-core/program-libs/hasher" }
+spr-indexer-api = { path = "../../zolana-core/sdk-libs/indexer-api" }
+spr-instruction = { path = "../../zolana-core/sdk-libs/instruction" }
+spr-interface = { path = "../../zolana-core/program-libs/interface" }
+spr-keypair = { path = "../../zolana-core/sdk-libs/keypair" }
+spr-macros = { path = "../../zolana-core/sdk-libs/macros" }
+spr-merkle-tree = { path = "../../zolana-core/protocol-ops/merkle-tree" }
+spr-program = { path = "../../zolana-core/sdk-libs/program" }
+spr-program-test = { path = "../../zolana-core/sdk-libs/program-test" }
+spr-protocol-instructions = { path = "../../zolana-core/protocol-ops/instructions" }
+spr-smart-account-client = { path = "../../zolana-core/protocol-ops/smart-account" }
+spr-test-utils = { path = "../../zolana-core/program-tests/test-utils" }
+spr-transaction = { path = "../../zolana-core/sdk-libs/transaction" }
+spr-tree = { path = "../../zolana-core/program-libs/tree" }
+spr-user-registry-interface = { path = "../../zolana-core/program-libs/user-registry-interface" }
 
 [patch.crates-io]
 spr-hasher = { path = "../../zolana-core/program-libs/hasher" }
